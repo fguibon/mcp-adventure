@@ -1,3 +1,18 @@
+server:
+  port: 8080
 spring:
   application:
     name: mcp-adventure
+  ai:
+    mcp:
+      server:
+        name: mcp-adventure
+        version: 0.0.1
+        instructions: >
+          Tu es connecté au serveur MCP Adventure.
+          Utilise les outils pour consulter et modifier l'état du jeu.
+          Le serveur Java est l'autorité sur les règles et l'état du jeu.
+        protocol: STREAMABLE
+        type: SYNC
+        annotation-scanner:
+          enabled: true
