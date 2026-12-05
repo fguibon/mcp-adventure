@@ -1,13 +1,13 @@
 
-package fr.fguibon.adventure.mcp;
+package fr.fguibon.adventure.infrastructure;
 
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
 
-import fr.fguibon.adventure.game.GameService;
-import fr.fguibon.adventure.game.LocationInfo;
-import fr.fguibon.adventure.game.PlayerStatus;
+import fr.fguibon.adventure.domain.character.PlayerStatus;
+import fr.fguibon.adventure.domain.exploration.LocationInfo;
+import fr.fguibon.adventure.domain.game.GameService;
 
 import java.util.List;
 
@@ -22,8 +22,8 @@ public class GameMcpTools {
 
     @McpTool(
         name = "get_player_status",
-        description = "Consulte les informations du personnage : "
-                + "nom, points de vie, lieu actuel et arme équipée."
+        description = "Browse the player information : "
+                + "name, health, current location and equipped e."
     )
     public PlayerStatus getPlayerStatus() {
         return gameService.getPlayerStatus();
@@ -31,8 +31,8 @@ public class GameMcpTools {
 
     @McpTool(
         name = "get_available_locations",
-        description = "Liste les lieux accessibles au joueur "
-                + "et fournit leur description."
+        description = "List the accessible locations for the player "
+                + "with their description."
     )
     public List<LocationInfo> getAvailableLocations() {
         return gameService.getAvailableLocations();
@@ -40,18 +40,15 @@ public class GameMcpTools {
 
     @McpTool(
         name = "move_player",
-        description = "Déplace le personnage vers un lieu accessible. "
-                + "Utilise l'identifiant exact d'un lieu retourné "
-                + "par get_available_locations."
+        description = "Move player to an accessible location using an ID that correspond to the 'id' field in get_available_locations."
     )
     public String movePlayer(
             @McpToolParam(
-                description = "Identifiant du lieu de destination, "
-                        + "par exemple village ou forêt",
+                description = "English lowercase location ID (e.g., 'forest', 'village')",
                 required = true
             )
-            String destinationId
+            String locationId
     ) {
-        return gameService.movePlayer(destinationId);
+        return gameService.movePlayer(locationId);
     }
 }

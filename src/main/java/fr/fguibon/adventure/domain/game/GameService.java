@@ -1,8 +1,11 @@
-package fr.fguibon.adventure.game;
+package fr.fguibon.adventure.domain.game;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+
+import fr.fguibon.adventure.domain.character.PlayerStatus;
+import fr.fguibon.adventure.domain.exploration.LocationInfo;
 
 @Service
 public class GameService {
@@ -14,20 +17,20 @@ public class GameService {
     private final List<LocationInfo> locations = List.of(
             new LocationInfo(
                     "village",
-                    "Village de départ",
-                    "Un petit village paisible entouré de montagnes.",
+                    "Starter Village",
+                    "Small village surrounded by mountains.",
                     true
             ),
             new LocationInfo(
                     "forest",
-                    "Forêt des murmures",
-                    "Une forêt sombre où rôdent des créatures.",
+                    "Wolf Forest",
+                    "Dark forest with wolfs roaming around.",
                     true
             ),
             new LocationInfo(
                     "cave",
-                    "Grotte oubliée",
-                    "Une grotte mystérieuse, encore inaccessible.",
+                    "Forgotten Cave",
+                    "Mysterious cave.",
                     false
             )
     );
@@ -38,7 +41,7 @@ public class GameService {
                 health,
                 100,
                 currentLocation,
-                "Épée en bois"
+                "Wooden Sword"
         );
     }
 
@@ -48,23 +51,23 @@ public class GameService {
                 .toList();
     }
 
-    public synchronized String movePlayer(String destinationId) {
-        LocationInfo destination = locations.stream()
-                .filter(location -> location.id().equals(destinationId))
+    public synchronized String movePlayer(String locationId) {
+        LocationInfo location = locations.stream()
+                .filter(loc -> loc.id().equals(locationId))
                 .findFirst()
                 .orElseThrow(() ->
                         new IllegalArgumentException(
-                                "Lieu inconnu : " + destinationId
+                                "Unknown location : " + locationId
                         )
                 );
 
-        if (!destination.accessible()) {
-            return "Ce lieu n'est pas encore accessible.";
+        if (!location.accessible()) {
+            return "This location is not accessible yet.";
         }
 
-        currentLocation = destination.id();
+        currentLocation = location.id();
 
-        return "Arthur se déplace vers : " + destination.name()
-                + ". " + destination.description();
+        return "Arthur moves to : " + location.name()
+                + ". " + location.description();
     }
 }

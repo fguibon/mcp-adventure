@@ -4,6 +4,10 @@ package fr.fguibon.adventure.game;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import fr.fguibon.adventure.domain.character.PlayerStatus;
+import fr.fguibon.adventure.domain.exploration.LocationInfo;
+import fr.fguibon.adventure.domain.game.GameService;
+
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,7 +29,7 @@ class GameServiceTest {
         assertEquals(100, player.health());
         assertEquals(100, player.maxHealth());
         assertEquals("village", player.currentLocation());
-        assertEquals("Épée en bois", player.weapon());
+        assertEquals("Wooden Sword", player.weapon());
     }
 
     @Test
@@ -52,7 +56,7 @@ class GameServiceTest {
     void shouldMovePlayerToForest() {
         String result = gameService.movePlayer("forest");
 
-        assertTrue(result.contains("Forêt des murmures"));
+        assertTrue(result.contains("Wolf Forest"));
 
         assertEquals(
                 "forest",
@@ -64,7 +68,7 @@ class GameServiceTest {
     void shouldNotMovePlayerToLockedLocation() {
         String result = gameService.movePlayer("cave");
 
-        assertTrue(result.contains("pas encore accessible"));
+        assertEquals(result, "This location is not accessible yet.");
 
         assertEquals(
                 "village",

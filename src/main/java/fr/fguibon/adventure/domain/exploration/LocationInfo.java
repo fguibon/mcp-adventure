@@ -1,4 +1,4 @@
-package fr.fguibon.adventure.game;
+package fr.fguibon.adventure.domain.exploration;
 
 public record LocationInfo(
         String id,
