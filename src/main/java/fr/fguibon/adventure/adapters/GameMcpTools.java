@@ -1,0 +1,44 @@
+
+package fr.fguibon.adventure.adapters;
+
+import org.springframework.ai.mcp.annotation.McpTool;
+import org.springframework.ai.mcp.annotation.McpToolParam;
+import org.springframework.stereotype.Component;
+
+import fr.fguibon.adventure.application.game.GameService;
+import fr.fguibon.adventure.domain.character.Character;
+import fr.fguibon.adventure.domain.game.GameSession;
+import java.util.UUID;
+
+@Component
+public class GameMcpTools {
+
+    private final GameService gameService;
+
+    public GameMcpTools(GameService gameService) {
+        this.gameService = gameService;
+    }
+
+    @McpTool(
+        name = "new_game_session",
+        description = "Start a new game session, it returns information including the sessionId mandatory for other tools"
+    )
+    public GameSession startNewGame() {
+        return gameService.startNewGame();
+    }
+
+    @McpTool(
+        name = "get_character_status",
+        description = "Browse the character information : "
+                + "name, health, current location and equipped weapon."
+    )
+    public Character getCharacterStatus(
+        @McpToolParam(
+                description = "UUID of the current game session",
+                required = true
+            )
+            UUID sessionId
+    ) {
+        return gameService.getCharacterStatus(sessionId);
+    }
+}

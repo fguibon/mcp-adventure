@@ -1,0 +1,55 @@
+package fr.fguibon.adventure.domain.exploration;
+
+import java.util.List;
+/* LocationState tracks:
+- Whether the location was visited.
+- Triggered events.
+- Spawned enemies.
+ */
+public class LocationState {
+    private boolean visited;
+    private boolean discovered;
+    private List<Event> triggeredEvents;
+    private List<EnemyDefinition> spawnedEnemies;
+
+    public LocationState(boolean visited, boolean discovered) {
+        this.visited = visited;
+        this.discovered = discovered;
+        this.triggeredEvents = List.of();
+        this.spawnedEnemies = List.of();
+    }
+
+    public boolean isVisited() {
+        return visited;
+    }
+
+    public void setVisited(boolean visited) {
+        this.visited = visited;
+    }
+
+    public boolean isDiscovered() {
+        return discovered;
+    }
+
+    public void setDiscovered(boolean discovered) {
+        this.discovered = discovered;
+    }
+
+    public List<Event> getTriggeredEvents() {
+        return triggeredEvents;
+    }
+
+    public void setTriggeredEvents(List<Event> triggeredEvents) {
+        this.triggeredEvents = triggeredEvents;
+    }
+
+    public List<EnemyDefinition> getSpawnedEnemies() {
+        return spawnedEnemies;
+    }
+
+    public void setSpawnedEnemies(List<EnemyDefinition> spawnedEnemies) {
+        this.spawnedEnemies = spawnedEnemies;
+    }
+
+    
+}

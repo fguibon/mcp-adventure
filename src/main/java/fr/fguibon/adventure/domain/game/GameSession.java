@@ -1,0 +1,64 @@
+package fr.fguibon.adventure.domain.game;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
+import fr.fguibon.adventure.domain.character.Character;
+import fr.fguibon.adventure.domain.exploration.LocationState;
+
+public class GameSession{
+    private UUID id;
+    private SessionStatus status;
+    private Character character;
+    private String currentLocationId;
+    private List<LocationState> locationStates;
+    private LocalDateTime createdAt;
+
+    public GameSession(Character character, String currentLocationId) {
+        this.id = UUID.randomUUID();
+        this.status = SessionStatus.ACTIVE;
+        this.character = character;
+        this.currentLocationId = currentLocationId;
+        this.locationStates = List.of();
+        this.createdAt = LocalDateTime.now();
+    }
+
+    public UUID getId() {
+        return id;
+    }
+    public void setId(UUID id) {
+        this.id = id;
+    }
+    public SessionStatus getStatus() {
+        return status;
+    }
+    public void setStatus(SessionStatus status) {
+        this.status = status;
+    }
+    public Character getCharacter() {
+        return character;
+    }
+    public void setCharacter(Character character) {
+        this.character = character;
+    }
+    public String getCurrentLocationId() {
+        return currentLocationId;
+    }
+    public void setCurrentLocationId(String currentLocationId) {
+        this.currentLocationId = currentLocationId;
+    }
+    public List<LocationState> getLocationStates() {
+        return locationStates;
+    }
+    public void setLocationStates(List<LocationState> locationStates) {
+        this.locationStates = locationStates;
+    }
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+}
