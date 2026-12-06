@@ -8,7 +8,9 @@ public abstract class Entity {
     protected int maxHealth;
 
     public Entity(String id, String name, int level, int health, int maxHealth) {
+        this.id = id;
         this.name = name;
+        this.level = level;
         this.health = health;
         this.maxHealth = maxHealth;
     }

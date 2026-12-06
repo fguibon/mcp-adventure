@@ -9,7 +9,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import fr.fguibon.adventure.domain.character.Character;
 import fr.fguibon.adventure.domain.game.GameSession;
-import fr.fguibon.adventure.domain.game.GameSessionRepository;
+import fr.fguibon.adventure.domain.game.GameSessionAdapter;
 import fr.fguibon.adventure.domain.game.SessionStatus;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -19,12 +19,13 @@ import static org.mockito.Mockito.when;
 
 import java.util.NoSuchElementException;
 import java.util.Optional;
+import java.util.UUID;
 
 @ExtendWith(MockitoExtension.class)
 class GameServiceTest {
 
     @Mock
-    private GameSessionRepository gameSessionRepository;
+    private GameSessionAdapter gameSessionAdapter;
     @InjectMocks
     private GameService gameService;
     private GameSession gameSession;
@@ -45,7 +46,7 @@ class GameServiceTest {
 
     @Test
     void shouldReturnInitialPlayerStatus() {
-        when(gameSessionRepository.findById(gameSession.getId())).thenReturn(Optional.of(gameSession));
+        when(gameSessionAdapter.findById(gameSession.getId())).thenReturn(Optional.of(gameSession));
         Character player = gameService.getCharacterStatus(gameSession.getId());
 
         assertEquals("Arthur", player.getName());
@@ -57,21 +58,19 @@ class GameServiceTest {
 
     @Test
     void shouldStartNewGameAndPersistIt() {
-        when(gameSessionRepository.save(any(GameSession.class)))
-                .thenAnswer(invocation -> invocation.getArgument(0));
-
+        when(gameSessionAdapter.findById(any(UUID.class))).thenReturn(Optional.of(gameSession));
         GameSession started = gameService.startNewGame();
 
         assertNotNull(started);
         assertEquals(SessionStatus.ACTIVE, started.getStatus());
         assertEquals("village", started.getCurrentLocationId());
         assertEquals("Arthur", started.getCharacter().getName());
-        verify(gameSessionRepository).save(any(GameSession.class));
+        verify(gameSessionAdapter).save(any(GameSession.class));
     }
 
     @Test
     void shouldReturnGameStatus() {
-        when(gameSessionRepository.findById(gameSession.getId())).thenReturn(Optional.of(gameSession));
+        when(gameSessionAdapter.findById(gameSession.getId())).thenReturn(Optional.of(gameSession));
 
         GameSession status = gameService.getGameStatus(gameSession.getId());
 
@@ -80,7 +79,7 @@ class GameServiceTest {
 
     @Test
     void shouldThrowWhenSessionIsUnknown() {
-        when(gameSessionRepository.findById(any()))
+        when(gameSessionAdapter.findById(any()))
                 .thenReturn(Optional.empty());
 
         assertThrows(

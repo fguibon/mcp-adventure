@@ -1,29 +1,34 @@
-package fr.fguibon.adventure.domain.game;
+package fr.fguibon.adventure.infrastructure;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 
-import org.springframework.stereotype.Component;
+import fr.fguibon.adventure.domain.game.GameSessionAdapter;
+import org.springframework.stereotype.Repository;
 
-@Component
-public class GameSessionRepository {
-    private Map<UUID, GameSession> sessions;
+import fr.fguibon.adventure.domain.game.GameSession;
+
+@Repository
+public class GameSessionRepository implements GameSessionAdapter {
+    private final Map<UUID, GameSession> sessions;
 
     public GameSessionRepository(){
         this.sessions = new HashMap<>();
     }
 
-    public GameSession save(GameSession gameSession) {
+    @Override
+    public void save(GameSession gameSession) {
         this.sessions.putIfAbsent(gameSession.getId(), gameSession);
-        return gameSession;
     }
 
+    @Override
     public Optional<GameSession> findById(UUID sessionId) {
         return Optional.ofNullable(this.sessions.get(sessionId));
     }
 
+    @Override
     public boolean existsById(UUID sessionId) {
         return sessions.containsKey(sessionId);
     }

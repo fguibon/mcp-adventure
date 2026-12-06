@@ -8,14 +8,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import fr.fguibon.adventure.adapters.GameMcpTools;
 import fr.fguibon.adventure.adapters.WorldMcpTools;
 import fr.fguibon.adventure.domain.game.GameSession;
-import fr.fguibon.adventure.domain.game.GameSessionRepository;
+import fr.fguibon.adventure.domain.game.GameSessionAdapter;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SpringBootTest
 class MpcAdventureApplicationTest {
     @Autowired
-    private GameSessionRepository gameSessionRepository;
+    private GameSessionAdapter gameSessionAdapter;
 
     @Autowired
     private GameMcpTools gameMcpTools;
