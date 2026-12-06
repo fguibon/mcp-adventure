@@ -19,8 +19,8 @@ public class GameService {
         this.gameSessionAdapter = gameSessionAdapter;
     }
 
-    public synchronized GameSession startNewGame() {
-        GameSession gameSession = new GameSession(newCharacter(), currentLocation);
+    public synchronized GameSession startNewGame(String characterName) {
+        GameSession gameSession = new GameSession(newCharacter(characterName), currentLocation);
         gameSessionAdapter.save(gameSession);
         return getGameStatus(gameSession.getId());
     }
@@ -34,13 +34,12 @@ public class GameService {
     }
 
 
-    public synchronized Character newCharacter() {
+    public synchronized Character newCharacter(String characterName) {
 
         int health = 100;
-        String playerName = "Arthur";
         return new Character(
                 "player",
-                playerName,
+                characterName,
                 1,
                 health,
                 100,

@@ -2,6 +2,7 @@ package fr.fguibon.adventure.application.exploration;
 
 import java.util.UUID;
 
+import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import org.springframework.stereotype.Service;
 
 import fr.fguibon.adventure.application.world.WorldService;
@@ -46,14 +47,25 @@ public class ExplorationService {
         return worldService.getLocationInformation(currentLocation);
     }
 
-    public synchronized LocationState inspectLocation(UUID sessionId) {
-        /* Enemy spawning and other events */
-        return new LocationState(true, true);
+    public synchronized LocationInformation inspectLocation(UUID sessionId) {
+        LocationDefinition locationDefinition = getCurrentLocation(sessionId);
+        LocationState locationState = new LocationState(true, true);
+        return new LocationInformation(
+                locationDefinition.id(),
+                locationDefinition.name(),
+                locationDefinition.description(),
+                locationDefinition.accessible(),
+                locationDefinition.hostile(),
+                locationState.isVisited(),
+                locationState.isDiscovered(),
+                locationState.getTriggeredEvents(),
+                locationState.getSpawnedEnemies()
+        );
     }
 
-    public synchronized String interactWithNpc(UUID sessionId, String npcId) {
+    public synchronized NpcDefinition interactWithNpc(UUID sessionId, String npcId) {
         /* Handle basic NPC interaction */
-        return "Coucou";
+        return worldService.getNpcDefinition(npcId);
     }
 
 }

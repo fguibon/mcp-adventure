@@ -34,7 +34,7 @@ class MpcAdventureApplicationTest {
     @Test
     void shouldStartApplicationAndRegisterGameTools() {
         assertNotNull(gameMcpTools);
-        GameSession game = gameMcpTools.startNewGame();
+        GameSession game = gameMcpTools.startNewGame("Lara");
         assertNotNull(game);
         assertEquals(
                 explorationMcpTools.movePlayer(game.getId(), "forest"),

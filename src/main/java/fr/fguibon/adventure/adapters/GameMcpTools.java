@@ -20,11 +20,15 @@ public class GameMcpTools {
     }
 
     @McpTool(
-        name = "new_game_session",
+        name = "start_new_game",
         description = "Start a new game session, it returns information including the sessionId mandatory for other tools"
     )
-    public GameSession startNewGame() {
-        return gameService.startNewGame();
+    public GameSession startNewGame(
+        @McpToolParam(
+                description = "Name of the player character, mandatory"
+        )
+        String characterName) {
+        return gameService.startNewGame(characterName);
     }
 
     @McpTool(
@@ -34,9 +38,8 @@ public class GameMcpTools {
     )
     public Character getCharacterStatus(
         @McpToolParam(
-                description = "UUID of the current game session",
-                required = true
-            )
+                description = "UUID of the current game session"
+        )
             UUID sessionId
     ) {
         return gameService.getCharacterStatus(sessionId);

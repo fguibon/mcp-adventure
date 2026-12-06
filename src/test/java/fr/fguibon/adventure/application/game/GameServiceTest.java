@@ -59,7 +59,7 @@ class GameServiceTest {
     @Test
     void shouldStartNewGameAndPersistIt() {
         when(gameSessionAdapter.findById(any(UUID.class))).thenReturn(Optional.of(gameSession));
-        GameSession started = gameService.startNewGame();
+        GameSession started = gameService.startNewGame("Arthur");
 
         assertNotNull(started);
         assertEquals(SessionStatus.ACTIVE, started.getStatus());
@@ -90,7 +90,7 @@ class GameServiceTest {
 
     @Test
     void shouldCreateDefaultCharacter() {
-        Character player = gameService.newCharacter();
+        Character player = gameService.newCharacter("Arthur");
 
         assertEquals("Arthur", player.getName());
         assertEquals(100, player.getHealth());

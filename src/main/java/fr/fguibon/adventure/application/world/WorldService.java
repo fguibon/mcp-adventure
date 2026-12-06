@@ -12,7 +12,8 @@ import fr.fguibon.adventure.domain.world.WorldDefinition;
 /* Responsible for static world information. */
 @Service
 public class WorldService {
-    private final WorldDefinition worldDefinition = new WorldDefinition();    
+    public final NpcDefinition npcDefinition = new NpcDefinition("merchant", "Alfred", "He sells basic potions", "village", "Hello traveler");
+    private final WorldDefinition worldDefinition = new WorldDefinition();
 
     private final List<LocationDefinition> locations = List.of(
             new LocationDefinition(
@@ -20,25 +21,25 @@ public class WorldService {
                     "Starter Village",
                     "Small village surrounded by mountains.",
                     true,
-                    false
-            ),
+                    false,
+                    List.of("merchant")),
             new LocationDefinition(
                     "forest",
                     "Wolf Forest",
                     "Dark forest with wolfs roaming around.",
                     true,
-                    true
-            ),
+                    true,
+                    List.of()),
             new LocationDefinition(
                     "cave",
                     "Forgotten Cave",
                     "Mysterious cave.",
                     false,
-                    true
-            )
+                    true,
+                    List.of())
     );
 
-    
+    private final List<NpcDefinition> npcDefinitions = List.of(npcDefinition);
 
     public WorldService() {}
 
@@ -60,7 +61,10 @@ public class WorldService {
     }
 
     public synchronized NpcDefinition getNpcDefinition(String npcId) {
-        return new NpcDefinition("merchant", "Alfred", "He sells basic potions", "village");
+        return npcDefinitions.stream()
+                .filter(npcDefinition -> npcDefinition.id().equals(npcId))
+                .findFirst()
+                .orElseThrow();
     }
 
 }

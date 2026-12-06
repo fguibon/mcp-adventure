@@ -1,6 +1,7 @@
 
 package fr.fguibon.adventure.application.exploration;
 
+import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -8,7 +9,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import fr.fguibon.adventure.application.world.WorldService;
-import fr.fguibon.adventure.domain.exploration.LocationState;
 import fr.fguibon.adventure.domain.world.LocationDefinition;
 
 import java.util.List;
@@ -21,27 +21,21 @@ import static org.mockito.Mockito.when;
 class ExplorationServiceTest {
 
     private final List<LocationDefinition> locations = List.of(
-            new LocationDefinition(
-                    "village",
-                    "Starter Village",
-                    "Small village surrounded by mountains.",
-                    true,
-                    false
-            ),
+            village(),
             new LocationDefinition(
                     "forest",
                     "Wolf Forest",
                     "Dark forest with wolfs roaming around.",
                     true,
-                    true
-            ),
+                    true,
+                    List.of()),
             new LocationDefinition(
                     "cave",
                     "Forgotten Cave",
                     "Mysterious cave.",
                     false,
-                    true
-            )
+                    true,
+                    List.of())
     );
 
     @Mock
@@ -50,14 +44,16 @@ class ExplorationServiceTest {
     private ExplorationService explorationService;
     private final UUID sessionId = UUID.randomUUID();
 
+    private final NpcDefinition npcDefinition = new NpcDefinition("merchant", "Alfred", "He sells basic potions", "village", "Hello traveler");
+
     private LocationDefinition village() {
         return new LocationDefinition(
                 "village",
                 "Starter Village",
                 "Small village surrounded by mountains.",
                 true,
-                false
-        );
+                false,
+                List.of("merchant"));
     }
 
     @Test
@@ -104,16 +100,20 @@ class ExplorationServiceTest {
 
     @Test
     void shouldInspectLocation() {
-        LocationState state = explorationService.inspectLocation(sessionId);
+        when(worldService.getLocationInformation("village")).thenReturn(village());
+        LocationInformation locationInformation = explorationService.inspectLocation(sessionId);
 
-        assertTrue(state.isVisited());
-        assertTrue(state.isDiscovered());
+        assertEquals("village", locationInformation.id());
+        assertTrue(locationInformation.visited());
+        assertTrue(locationInformation.discovered());
     }
 
     @Test
     void shouldInteractWithNpc() {
-        String response = explorationService.interactWithNpc(sessionId, "merchant");
+        when(worldService.getNpcDefinition("merchant")).thenReturn(npcDefinition);
+        NpcDefinition response = explorationService.interactWithNpc(sessionId, "merchant");
 
-        assertEquals("Coucou", response);
+        assertEquals("Hello traveler", response.message());
+        assertEquals("merchant", response.id());
     }
 }
