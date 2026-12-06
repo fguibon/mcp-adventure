@@ -21,6 +21,7 @@ public class ExplorationService {
     }
 
     public synchronized MoveResult movePlayer(UUID sessionId, String destinationId) {
+        MoveResult moveResult = new MoveResult(currentLocation);
         LocationDefinition location = worldService.getAvailableLocations(sessionId)
                 .stream()
                 .filter(loc -> loc.id().equals(destinationId))
@@ -32,10 +33,13 @@ public class ExplorationService {
                 );
 
         if (!location.accessible()) {
-            return new MoveResult(currentLocation, "This location is not accessible yet.");
+            moveResult.stayInLocation("This location is not accessible yet.");
+            return moveResult;
         }
         this.currentLocation = location.id();
-        return new MoveResult(currentLocation, "You arrived at "+ location.name());
+        moveResult.setReason("You arrived at "+ location.name());
+        moveResult.setCurrentLocationId(this.currentLocation);
+        return moveResult;
     }
 
     public synchronized LocationDefinition getCurrentLocation(UUID sessionId) {

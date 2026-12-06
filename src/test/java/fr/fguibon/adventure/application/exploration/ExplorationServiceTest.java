@@ -65,8 +65,9 @@ class ExplorationServiceTest {
         when(worldService.getAvailableLocations(sessionId)).thenReturn(locations);
         MoveResult result = explorationService.movePlayer(sessionId, "forest");
 
-        assertEquals("forest", result.currentLocationId());
-        assertEquals("You arrived at Wolf Forest", result.label());
+        assertTrue(result.isSuccess());
+        assertEquals("forest", result.getCurrentLocationId());
+        assertEquals("You arrived at Wolf Forest", result.getReason());
     }
 
     @Test
@@ -74,8 +75,9 @@ class ExplorationServiceTest {
         when(worldService.getAvailableLocations(sessionId)).thenReturn(locations);
         MoveResult result = explorationService.movePlayer(sessionId, "cave");
 
-        assertEquals("village", result.currentLocationId());
-        assertEquals("This location is not accessible yet.", result.label());
+        assertFalse(result.isSuccess());
+        assertEquals("village", result.getCurrentLocationId());
+        assertEquals("This location is not accessible yet.", result.getReason());
     }
 
     @Test
