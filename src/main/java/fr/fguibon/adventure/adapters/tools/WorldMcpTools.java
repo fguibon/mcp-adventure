@@ -1,13 +1,12 @@
 
-package fr.fguibon.adventure.adapters;
+package fr.fguibon.adventure.adapters.tools;
 
+import fr.fguibon.adventure.adapters.McpResponseDto;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.stereotype.Component;
 
 import fr.fguibon.adventure.application.world.WorldService;
-import fr.fguibon.adventure.domain.world.LocationDefinition;
 
-import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -25,7 +24,7 @@ public class WorldMcpTools {
         description = "List the accessible locations for the current session "
                 + "with their description."
     )
-    public List<LocationDefinition> getAvailableLocations(UUID sessionId) {
-        return worldService.getAvailableLocations(sessionId);
+    public McpResponseDto getAvailableLocations(UUID sessionId) {
+        return new McpResponseDto(true, worldService.getAvailableLocations(sessionId), null);
     }
 }

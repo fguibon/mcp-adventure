@@ -2,6 +2,8 @@ package fr.fguibon.adventure.application.exploration;
 
 import java.util.UUID;
 
+import fr.fguibon.adventure.application.exploration.exceptions.LocationNotAccessibleException;
+import fr.fguibon.adventure.application.exploration.exceptions.LocationUnknownException;
 import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import org.springframework.stereotype.Service;
 
@@ -21,24 +23,23 @@ public class ExplorationService {
         this.currentLocation = "village";
     }
 
-    public synchronized MoveResult movePlayer(UUID sessionId, String destinationId) {
+    public synchronized MoveResult movePlayer(UUID sessionId, String destinationId) throws LocationUnknownException, LocationNotAccessibleException {
         MoveResult moveResult = new MoveResult(currentLocation);
         LocationDefinition location = worldService.getAvailableLocations(sessionId)
                 .stream()
                 .filter(loc -> loc.id().equals(destinationId))
                 .findFirst()
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
+                        new LocationUnknownException(
                                 "Unknown location : " + destinationId
                         )
                 );
 
         if (!location.accessible()) {
-            moveResult.stayInLocation("This location is not accessible yet.");
-            return moveResult;
+            moveResult.stayInLocation();
+            throw new LocationNotAccessibleException("This location is not accessible yet.");
         }
         this.currentLocation = location.id();
-        moveResult.setReason("You arrived at "+ location.name());
         moveResult.setCurrentLocationId(this.currentLocation);
         return moveResult;
     }

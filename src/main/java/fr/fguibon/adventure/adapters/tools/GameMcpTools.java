@@ -1,13 +1,13 @@
 
-package fr.fguibon.adventure.adapters;
+package fr.fguibon.adventure.adapters.tools;
 
+import fr.fguibon.adventure.adapters.McpResponseDto;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
 
 import fr.fguibon.adventure.application.game.GameService;
-import fr.fguibon.adventure.domain.character.Character;
-import fr.fguibon.adventure.domain.game.GameSession;
+
 import java.util.UUID;
 
 @Component
@@ -23,12 +23,12 @@ public class GameMcpTools {
         name = "start_new_game",
         description = "Start a new game session, it returns information including the sessionId mandatory for other tools"
     )
-    public GameSession startNewGame(
+    public McpResponseDto startNewGame(
         @McpToolParam(
                 description = "Name of the player character, mandatory"
         )
         String characterName) {
-        return gameService.startNewGame(characterName);
+        return new McpResponseDto(true, gameService.startNewGame(characterName), null);
     }
 
     @McpTool(
@@ -36,12 +36,12 @@ public class GameMcpTools {
         description = "Browse the character information : "
                 + "name, health, current location and equipped weapon."
     )
-    public Character getCharacterStatus(
+    public McpResponseDto getCharacterStatus(
         @McpToolParam(
                 description = "UUID of the current game session"
         )
             UUID sessionId
     ) {
-        return gameService.getCharacterStatus(sessionId);
+        return new McpResponseDto(true, gameService.getCharacterStatus(sessionId), null);
     }
 }

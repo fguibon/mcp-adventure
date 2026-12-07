@@ -1,15 +1,18 @@
-package fr.fguibon.adventure.adapters;
+package fr.fguibon.adventure.adapters.tools;
 
 import java.util.UUID;
 
-import fr.fguibon.adventure.application.exploration.LocationInformation;
-import fr.fguibon.adventure.domain.npc.NpcDefinition;
+import fr.fguibon.adventure.adapters.ErrorCodeDto;
+import fr.fguibon.adventure.adapters.ErrorDto;
+import fr.fguibon.adventure.adapters.McpResponseDto;
+import fr.fguibon.adventure.application.exploration.exceptions.LocationNotAccessibleException;
+import fr.fguibon.adventure.application.exploration.exceptions.LocationUnknownException;
+import org.jspecify.annotations.NonNull;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.stereotype.Component;
 
 import fr.fguibon.adventure.application.exploration.ExplorationService;
-import fr.fguibon.adventure.application.exploration.MoveResult;
 
 @Component 
 public class ExplorationMcpTools {
@@ -26,7 +29,7 @@ public class ExplorationMcpTools {
         + "the request must also contain the sessionId of the current game session"
         + "it returns the current location of the player as well as text describing the result"
     )
-    public MoveResult movePlayer(
+    public McpResponseDto movePlayer(
             @McpToolParam(
                 description = "UUID of the current game session"
             )
@@ -36,27 +39,33 @@ public class ExplorationMcpTools {
             )
             String locationId
     ) {
-        return explorationService.movePlayer(sessionId, locationId);
+        try {
+            return new McpResponseDto(true, explorationService.movePlayer(sessionId, locationId), null);
+        } catch (LocationUnknownException e) {
+            return createMcpResponseDto(e, ErrorCodeDto.INVALID_DESTINATION);
+        } catch (LocationNotAccessibleException e) {
+            return createMcpResponseDto(e, ErrorCodeDto.LOCATION_NOT_ACCESSIBLE);
+        }
     }
 
     @McpTool(
         name = "inspect_location",
         description = "Gives details about the current location and may trigger events"
     )
-    public LocationInformation inspectLocation(
+    public McpResponseDto inspectLocation(
             @McpToolParam(
                 description = "UUID of the current game session"
             )
             UUID sessionId
     ) {
-        return explorationService.inspectLocation(sessionId);
+        return new McpResponseDto(true, explorationService.inspectLocation(sessionId), null);
     }
 
     @McpTool(
             name = "interact_with_npc",
             description = "Simple interaction with an NPC"
     )
-    public NpcDefinition interactWithNpc(
+    public McpResponseDto interactWithNpc(
             @McpToolParam(
                     description = "UUID of the current game session"
             )
@@ -71,7 +80,11 @@ public class ExplorationMcpTools {
             )
             String message
     ) {
-        return explorationService.interactWithNpc(sessionId, npcId);
+        return new McpResponseDto(true, explorationService.interactWithNpc(sessionId, npcId), null);
+    }
+
+    private static @NonNull McpResponseDto createMcpResponseDto(Exception e, ErrorCodeDto errorCodeDto) {
+        return new McpResponseDto(false, null, new ErrorDto(errorCodeDto, e.getMessage()));
     }
 
 }

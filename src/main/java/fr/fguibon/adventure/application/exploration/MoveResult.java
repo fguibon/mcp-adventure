@@ -9,14 +9,12 @@ import java.util.Objects;
 public final class MoveResult {
     private final String previousLocationId;
     private String currentLocationId;
-    private String reason;
     private List<EnemyDefinition> spawnedEnemies;
     private List<Event> events;
 
     public MoveResult(String previousLocationId) {
         this.previousLocationId = previousLocationId;
         this.currentLocationId = previousLocationId;
-        this.reason = "";
         this.spawnedEnemies = List.of();
         this.events = List.of();
     }
@@ -24,7 +22,6 @@ public final class MoveResult {
     public MoveResult(String previousLocationId, String currentLocationId, String reason, List<EnemyDefinition> spawnedEnemies, List<Event> events) {
         this.previousLocationId = previousLocationId;
         this.currentLocationId = currentLocationId;
-        this.reason = reason;
         this.spawnedEnemies = spawnedEnemies;
         this.events = events;
     }
@@ -35,14 +32,6 @@ public final class MoveResult {
 
     public void setCurrentLocationId(String currentLocationId) {
         this.currentLocationId = currentLocationId;
-    }
-
-    public String getReason() {
-        return reason;
-    }
-
-    public void setReason(String reason) {
-        this.reason = reason;
     }
 
     public List<EnemyDefinition> getSpawnedEnemies() {
@@ -65,9 +54,8 @@ public final class MoveResult {
         return !previousLocationId.equals(currentLocationId);
     }
 
-    public void stayInLocation(String reason) {
+    public void stayInLocation() {
         this.currentLocationId = previousLocationId;
-        this.reason = reason;
     }
 
     @Override
@@ -88,7 +76,6 @@ public final class MoveResult {
                 "previousLocationId='" + previousLocationId + '\'' +
                 ", currentLocationId='" + currentLocationId + '\'' +
                 ", success='" + isSuccess() + '\'' +
-                ", reason='" + reason + '\'' +
                 ", spawnedEnemies=" + spawnedEnemies +
                 ", events=" + events +
                 '}';

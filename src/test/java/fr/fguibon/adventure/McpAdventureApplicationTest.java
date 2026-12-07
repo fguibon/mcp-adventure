@@ -1,14 +1,15 @@
 
 package fr.fguibon.adventure;
 
-import fr.fguibon.adventure.adapters.ExplorationMcpTools;
+import fr.fguibon.adventure.adapters.McpResponseDto;
+import fr.fguibon.adventure.adapters.tools.ExplorationMcpTools;
 import fr.fguibon.adventure.application.exploration.MoveResult;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import fr.fguibon.adventure.adapters.GameMcpTools;
-import fr.fguibon.adventure.adapters.WorldMcpTools;
+import fr.fguibon.adventure.adapters.tools.GameMcpTools;
+import fr.fguibon.adventure.adapters.tools.WorldMcpTools;
 import fr.fguibon.adventure.domain.game.GameSession;
 import fr.fguibon.adventure.domain.game.GameSessionAdapter;
 
@@ -34,10 +35,11 @@ class MpcAdventureApplicationTest {
     @Test
     void shouldStartApplicationAndRegisterGameTools() {
         assertNotNull(gameMcpTools);
-        GameSession game = gameMcpTools.startNewGame("Lara");
-        assertNotNull(game);
+        McpResponseDto mcpResponseDto = gameMcpTools.startNewGame("Lara");
+        GameSession game = (GameSession) mcpResponseDto.data();
+        assertNotNull(mcpResponseDto);
         assertEquals(
-                explorationMcpTools.movePlayer(game.getId(), "forest"),
+                explorationMcpTools.movePlayer(game.getId(), "forest").data(),
                 new MoveResult("village", "forest", "You have arrived at Wolf Forest",
                         List.of(), List.of()
                 ));
