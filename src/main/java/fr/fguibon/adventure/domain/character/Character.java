@@ -4,13 +4,11 @@ import fr.fguibon.adventure.domain.exploration.Entity;
 
 public class Character extends Entity {
     private int experience;
-    private String currentLocation;
     private String weapon;
 
-    public Character(String id, String name, int level, int health, int maxHealth, String currentLocation, String weapon) {
+    public Character(String id, String name, int level, int health, int maxHealth, String weapon) {
         super(id, name, level, health, maxHealth);
         this.experience = 0;
-        this.currentLocation = currentLocation;
         this.weapon = weapon;
     }
 
@@ -18,12 +16,12 @@ public class Character extends Entity {
         return experience;
     }
 
-    public String getCurrentLocation() {
-        return currentLocation;
-    }
-
     public String getWeapon() {
         return weapon;
+    }
+
+    public void setWeapon(String weapon) {
+        this.weapon = weapon;
     }
 
     public void gainExperience(int amount) {

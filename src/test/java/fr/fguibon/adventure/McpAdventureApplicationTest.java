@@ -45,7 +45,7 @@ class MpcAdventureApplicationTest {
         assertNotNull(mcpResponseDto);
         assertEquals(
                 explorationMcpTools.movePlayer(game.getId(), "forest").data(),
-                new MoveResult("village", "forest", "You have arrived at Wolf Forest",
+                new MoveResult("forest",
                         List.of(), List.of()
                 ));
         assertNotNull(gameMcpTools.getCharacterStatus(game.getId()));

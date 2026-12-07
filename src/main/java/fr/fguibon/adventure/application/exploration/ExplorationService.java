@@ -4,6 +4,8 @@ import java.util.UUID;
 
 import fr.fguibon.adventure.application.exploration.exceptions.LocationNotAccessibleException;
 import fr.fguibon.adventure.application.exploration.exceptions.LocationUnknownException;
+import fr.fguibon.adventure.application.game.GameService;
+import fr.fguibon.adventure.domain.game.GameSession;
 import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import org.springframework.stereotype.Service;
 
@@ -15,16 +17,16 @@ import fr.fguibon.adventure.domain.world.LocationDefinition;
 It also handles hostile-location entry and enemy spawning. */
 @Service 
 public class ExplorationService {
-    private String currentLocation;
     private final WorldService worldService;
+    private final GameService gameService;
 
-    public ExplorationService(WorldService worldService) {
+    public ExplorationService(WorldService worldService, GameService gameService) {
         this.worldService = worldService;
-        this.currentLocation = "village";
+        this.gameService = gameService;
     }
 
     public synchronized MoveResult movePlayer(UUID sessionId, String destinationId) throws LocationUnknownException, LocationNotAccessibleException {
-        MoveResult moveResult = new MoveResult(currentLocation);
+        MoveResult moveResult = new MoveResult();
         LocationDefinition location = worldService.getAvailableLocations(sessionId)
                 .stream()
                 .filter(loc -> loc.id().equals(destinationId))
@@ -36,21 +38,17 @@ public class ExplorationService {
                 );
 
         if (!location.accessible()) {
-            moveResult.stayInLocation();
             throw new LocationNotAccessibleException("This location is not accessible yet.");
         }
-        this.currentLocation = location.id();
-        moveResult.setCurrentLocationId(this.currentLocation);
+        gameService.setLocation(sessionId, location.id());
+        moveResult.setCurrentLocationId(location.id());
         return moveResult;
     }
 
-    public synchronized LocationDefinition getCurrentLocation(UUID sessionId) {
-        return worldService.getLocationInformation(currentLocation);
-    }
-
     public synchronized LocationInformation inspectLocation(UUID sessionId) {
-        LocationDefinition locationDefinition = getCurrentLocation(sessionId);
-        LocationState locationState = new LocationState(true, true);
+        GameSession gameStatus = gameService.getGameStatus(sessionId);
+        LocationDefinition locationDefinition = worldService.getLocationInformation(gameStatus.getCurrentLocationId());
+        LocationState locationState = gameStatus.getLocationStates().getLast();
         return new LocationInformation(
                 locationDefinition.id(),
                 locationDefinition.name(),

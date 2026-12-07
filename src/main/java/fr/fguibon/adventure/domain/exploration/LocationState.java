@@ -7,16 +7,22 @@ import java.util.List;
 - Spawned enemies.
  */
 public class LocationState {
+    private final String locationId;
     private boolean visited;
     private boolean discovered;
     private List<Event> triggeredEvents;
     private List<EnemyDefinition> spawnedEnemies;
 
-    public LocationState(boolean visited, boolean discovered) {
+    public LocationState(String locationId, boolean visited, boolean discovered) {
+        this.locationId = locationId;
         this.visited = visited;
         this.discovered = discovered;
         this.triggeredEvents = List.of();
         this.spawnedEnemies = List.of();
+    }
+
+    public String getLocationId() {
+        return locationId;
     }
 
     public boolean isVisited() {
@@ -51,5 +57,14 @@ public class LocationState {
         this.spawnedEnemies = spawnedEnemies;
     }
 
-    
+    @Override
+    public String toString() {
+        return "LocationState{" +
+                "locationId='" + locationId + '\'' +
+                ", visited=" + visited +
+                ", discovered=" + discovered +
+                ", triggeredEvents=" + triggeredEvents +
+                ", spawnedEnemies=" + spawnedEnemies +
+                '}';
+    }
 }

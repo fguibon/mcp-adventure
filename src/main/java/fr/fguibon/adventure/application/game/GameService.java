@@ -1,7 +1,9 @@
 package fr.fguibon.adventure.application.game;
 
+import java.util.Optional;
 import java.util.UUID;
 
+import fr.fguibon.adventure.domain.exploration.LocationState;
 import org.springframework.stereotype.Service;
 
 import fr.fguibon.adventure.domain.character.Character;
@@ -11,7 +13,7 @@ import fr.fguibon.adventure.domain.game.GameSessionAdapter;
 /* Responsible for game session lifecycle. */
 @Service
 public class GameService {
-    private final String currentLocation = "village";
+    private final String initialLocation = "village";
 
     private final GameSessionAdapter gameSessionAdapter;
 
@@ -20,7 +22,7 @@ public class GameService {
     }
 
     public synchronized GameSession startNewGame(String characterName) {
-        GameSession gameSession = new GameSession(newCharacter(characterName), currentLocation);
+        GameSession gameSession = new GameSession(newCharacter(characterName), initialLocation);
         gameSessionAdapter.save(gameSession);
         return getGameStatus(gameSession.getId());
     }
@@ -34,7 +36,19 @@ public class GameService {
     }
 
 
-    public synchronized Character newCharacter(String characterName) {
+    public synchronized LocationState getLocationStatus(UUID sessionId) {
+        return gameSessionAdapter.findById(sessionId).map(gs -> gs.getLocationStates().getLast()).orElseThrow();
+    }
+
+    public synchronized void setLocation(UUID sessionId, String locationId) {
+        Optional<GameSession> gameSession = gameSessionAdapter.findById(sessionId);
+        gameSession.ifPresent(session -> {
+            session.setCurrentLocationId(locationId);
+            session.setVisitedLocations(1); //TODO
+        });
+    }
+
+    synchronized Character newCharacter(String characterName) {
 
         int health = 100;
         return new Character(
@@ -43,7 +57,6 @@ public class GameService {
                 1,
                 health,
                 100,
-                currentLocation,
                 "Wooden Sword"
         );
     }

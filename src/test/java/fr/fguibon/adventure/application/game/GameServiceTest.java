@@ -1,5 +1,6 @@
 package fr.fguibon.adventure.application.game;
 
+import fr.fguibon.adventure.domain.exploration.LocationState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,6 +13,7 @@ import fr.fguibon.adventure.domain.game.GameSession;
 import fr.fguibon.adventure.domain.game.GameSessionAdapter;
 import fr.fguibon.adventure.domain.game.SessionStatus;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -39,7 +41,6 @@ class GameServiceTest {
                 1,
                 100,
                 100,
-                currentLocation,
                 "Wooden Sword"
         ), currentLocation);
     }
@@ -52,7 +53,6 @@ class GameServiceTest {
         assertEquals("Arthur", player.getName());
         assertEquals(100, player.getHealth());
         assertEquals(100, player.getMaxHealth());
-        assertEquals("village", player.getCurrentLocation());
         assertEquals("Wooden Sword", player.getWeapon());
     }
 
@@ -95,7 +95,15 @@ class GameServiceTest {
         assertEquals("Arthur", player.getName());
         assertEquals(100, player.getHealth());
         assertEquals(100, player.getMaxHealth());
-        assertEquals("village", player.getCurrentLocation());
         assertEquals("Wooden Sword", player.getWeapon());
+    }
+
+    @Test
+    void shouldReturnCurrentLocation() {
+        when(gameSessionAdapter.findById(gameSession.getId())).thenReturn(Optional.of(gameSession));
+        LocationState current = gameService.getLocationStatus(gameSession.getId());
+
+        assertEquals("village", current.getLocationId());
+        assertThat(current.getSpawnedEnemies()).isEmpty();
     }
 }

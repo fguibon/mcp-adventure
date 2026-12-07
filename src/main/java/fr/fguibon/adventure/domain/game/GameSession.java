@@ -14,14 +14,16 @@ public class GameSession{
     private String currentLocationId;
     private List<LocationState> locationStates;
     private LocalDateTime createdAt;
+    private int visitedLocations;
 
     public GameSession(Character character, String currentLocationId) {
         this.id = UUID.randomUUID();
         this.status = SessionStatus.ACTIVE;
         this.character = character;
         this.currentLocationId = currentLocationId;
-        this.locationStates = List.of();
+        this.locationStates = List.of(new LocationState(currentLocationId, true, true));
         this.createdAt = LocalDateTime.now();
+        this.visitedLocations = 0;
     }
 
     public UUID getId() {
@@ -61,4 +63,11 @@ public class GameSession{
         this.createdAt = createdAt;
     }
 
+    public int getVisitedLocations() {
+        return visitedLocations;
+    }
+
+    public void setVisitedLocations(int visitedLocations) {
+        this.visitedLocations = visitedLocations;
+    }
 }

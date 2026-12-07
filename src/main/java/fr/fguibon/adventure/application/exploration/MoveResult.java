@@ -7,20 +7,16 @@ import java.util.List;
 import java.util.Objects;
 
 public final class MoveResult {
-    private final String previousLocationId;
     private String currentLocationId;
     private List<EnemyDefinition> spawnedEnemies;
     private List<Event> events;
 
-    public MoveResult(String previousLocationId) {
-        this.previousLocationId = previousLocationId;
-        this.currentLocationId = previousLocationId;
+    public MoveResult() {
         this.spawnedEnemies = List.of();
         this.events = List.of();
     }
 
-    public MoveResult(String previousLocationId, String currentLocationId, String reason, List<EnemyDefinition> spawnedEnemies, List<Event> events) {
-        this.previousLocationId = previousLocationId;
+    public MoveResult(String currentLocationId, List<EnemyDefinition> spawnedEnemies, List<Event> events) {
         this.currentLocationId = currentLocationId;
         this.spawnedEnemies = spawnedEnemies;
         this.events = events;
@@ -50,32 +46,22 @@ public final class MoveResult {
         this.events = events;
     }
 
-    public boolean isSuccess() {
-        return !previousLocationId.equals(currentLocationId);
-    }
-
-    public void stayInLocation() {
-        this.currentLocationId = previousLocationId;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         MoveResult that = (MoveResult) o;
-        return Objects.equals(previousLocationId, that.previousLocationId) && Objects.equals(currentLocationId, that.currentLocationId) && Objects.equals(spawnedEnemies, that.spawnedEnemies) && Objects.equals(events, that.events);
+        return Objects.equals(currentLocationId, that.currentLocationId) && Objects.equals(spawnedEnemies, that.spawnedEnemies) && Objects.equals(events, that.events);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(previousLocationId, currentLocationId, spawnedEnemies, events);
+        return Objects.hash(currentLocationId, spawnedEnemies, events);
     }
 
     @Override
     public String toString() {
         return "MoveResult{" +
-                "previousLocationId='" + previousLocationId + '\'' +
                 ", currentLocationId='" + currentLocationId + '\'' +
-                ", success='" + isSuccess() + '\'' +
                 ", spawnedEnemies=" + spawnedEnemies +
                 ", events=" + events +
                 '}';
