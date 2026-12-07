@@ -16,3 +16,6 @@ spring:
         type: SYNC
         annotation-scanner:
           enabled: true
+        capabilities:
+          tool: true
+          resource: true

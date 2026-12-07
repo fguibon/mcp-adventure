@@ -51,14 +51,14 @@ Economy get_item_market_value	Item reference value
 These resources will allow data to be displayed without requiring any action:
 URI    Content
 game://status    General game status
-game://world/map	Logical map of the world
-game://world/locations    Discovered areas
 game://party    Party members
 game://inventory    Inventory
 game://quests    Active quests
 game://battle    Current battle
 game://codex/monsters    Known monsters
 game://codex/items    Discovered items
+world://map	Logical map of the world
+world://locations    Discovered areas
 
 ## Example of MCP Interaction
 

@@ -2,6 +2,7 @@
 package fr.fguibon.adventure;
 
 import fr.fguibon.adventure.adapters.McpResponseDto;
+import fr.fguibon.adventure.adapters.resources.WorldMcpResources;
 import fr.fguibon.adventure.adapters.tools.ExplorationMcpTools;
 import fr.fguibon.adventure.application.exploration.MoveResult;
 import org.junit.jupiter.api.Test;
@@ -20,9 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SpringBootTest
 class MpcAdventureApplicationTest {
-    @Autowired
-    private GameSessionAdapter gameSessionAdapter;
-
+    //Tools
     @Autowired
     private GameMcpTools gameMcpTools;
 
@@ -31,6 +30,12 @@ class MpcAdventureApplicationTest {
 
     @Autowired
     private ExplorationMcpTools explorationMcpTools;
+    // Resources
+    @Autowired
+    private WorldMcpResources worldMcpResources;
+    //Infra
+    @Autowired
+    private GameSessionAdapter gameSessionAdapter;
 
     @Test
     void shouldStartApplicationAndRegisterGameTools() {

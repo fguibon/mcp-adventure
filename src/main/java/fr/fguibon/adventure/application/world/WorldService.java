@@ -3,6 +3,7 @@ package fr.fguibon.adventure.application.world;
 import java.util.List;
 import java.util.UUID;
 
+import fr.fguibon.adventure.domain.world.ExitDefinition;
 import org.springframework.stereotype.Service;
 
 import fr.fguibon.adventure.domain.npc.NpcDefinition;
@@ -13,6 +14,7 @@ import fr.fguibon.adventure.domain.world.WorldDefinition;
 @Service
 public class WorldService {
     public final NpcDefinition npcDefinition = new NpcDefinition("merchant", "Alfred", "He sells basic potions", "village", "Hello traveler");
+    public final ExitDefinition exitDefinition = new ExitDefinition("forest", "Path to the Forest");
     private final WorldDefinition worldDefinition = new WorldDefinition();
 
     private final List<LocationDefinition> locations = List.of(
@@ -22,13 +24,15 @@ public class WorldService {
                     "Small village surrounded by mountains.",
                     true,
                     false,
-                    List.of("merchant")),
+                    List.of(npcDefinition), List.of(exitDefinition), List.of()),
             new LocationDefinition(
                     "forest",
                     "Wolf Forest",
                     "Dark forest with wolfs roaming around.",
                     true,
                     true,
+                    List.of(),
+                    List.of(),
                     List.of()),
             new LocationDefinition(
                     "cave",
@@ -36,6 +40,8 @@ public class WorldService {
                     "Mysterious cave.",
                     false,
                     true,
+                    List.of(),
+                    List.of(),
                     List.of())
     );
 
