@@ -42,10 +42,7 @@ public class GameService {
 
     public synchronized void setLocation(UUID sessionId, String locationId) {
         Optional<GameSession> gameSession = gameSessionAdapter.findById(sessionId);
-        gameSession.ifPresent(session -> {
-            session.setCurrentLocationId(locationId);
-            session.setVisitedLocations(1); //TODO
-        });
+        gameSession.ifPresent(session -> session.addVisitedLocations(locationId));
     }
 
     synchronized Character newCharacter(String characterName) {

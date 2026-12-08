@@ -13,7 +13,8 @@ public class GameSession{
     private Character character;
     private String currentLocationId;
     private List<LocationState> locationStates;
-    private LocalDateTime createdAt;
+    private final LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
     private int visitedLocations;
 
     public GameSession(Character character, String currentLocationId) {
@@ -23,6 +24,7 @@ public class GameSession{
         this.currentLocationId = currentLocationId;
         this.locationStates = List.of(new LocationState(currentLocationId, true, true));
         this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
         this.visitedLocations = 0;
     }
 
@@ -47,9 +49,6 @@ public class GameSession{
     public String getCurrentLocationId() {
         return currentLocationId;
     }
-    public void setCurrentLocationId(String currentLocationId) {
-        this.currentLocationId = currentLocationId;
-    }
     public List<LocationState> getLocationStates() {
         return locationStates;
     }
@@ -59,15 +58,22 @@ public class GameSession{
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 
     public int getVisitedLocations() {
         return visitedLocations;
     }
 
-    public void setVisitedLocations(int visitedLocations) {
-        this.visitedLocations = visitedLocations;
+    public void addVisitedLocations(String locationId) {
+        boolean notVisitedYet = this.getLocationStates().stream().noneMatch(ls -> ls.getLocationId().equals(locationId));
+        this.currentLocationId = locationId;
+        if(notVisitedYet) this.visitedLocations++;
     }
 }

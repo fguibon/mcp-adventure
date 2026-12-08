@@ -1,8 +1,7 @@
 package fr.fguibon.adventure.application.world;
 
-import org.junit.jupiter.api.Test;
-
 import fr.fguibon.adventure.domain.npc.NpcDefinition;
+import org.junit.jupiter.api.Test;
 import fr.fguibon.adventure.domain.world.LocationDefinition;
 import fr.fguibon.adventure.domain.world.WorldDefinition;
 
@@ -65,11 +64,11 @@ class WorldServiceTest {
 
     @Test
     void shouldReturnNpcDefinition() {
-        NpcDefinition npc = worldService.getNpcDefinition("merchant");
+        NpcDefinition npcDefinition = worldService.getNpcDefinition("merchant");
 
-        assertEquals("merchant", npc.id());
-        assertEquals("Alfred", npc.name());
-        assertEquals("He sells basic potions", npc.description());
-        assertEquals("village", npc.locationId());
+        assertEquals("merchant", npcDefinition.getId());
+        assertEquals("Alfred", npcDefinition.getName());
+        assertEquals("He sells basic potions", npcDefinition.description());
+        assertEquals("village", npcDefinition.locationId());
     }
 }

@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class ExplorationServiceTest {
-    private final NpcDefinition npcDefinition = new NpcDefinition("merchant", "Alfred", "He sells basic potions", "village", "Hello traveler");
+    private final NpcDefinition npcDefinition = new NpcDefinition("merchant", "Alfred", 50, 500, "He sells basic potions", "village");
 
     private final LocationDefinition villageDefinition = new LocationDefinition(
                 "village",
@@ -33,7 +33,7 @@ class ExplorationServiceTest {
                 "Small village surrounded by mountains.",
                 true,
                 false,
-                List.of(npcDefinition), List.of(),List.of() );
+                List.of(npcDefinition.shortDefinition()), List.of(),List.of() );
 
     private final List<LocationDefinition> locations = List.of(
             villageDefinition,
@@ -116,7 +116,7 @@ class ExplorationServiceTest {
         when(worldService.getNpcDefinition("merchant")).thenReturn(npcDefinition);
         NpcDefinition response = explorationService.interactWithNpc(gameSession.getId(), "merchant");
 
-        assertEquals("Hello traveler", response.message());
-        assertEquals("merchant", response.id());
+        assertEquals("Alfred", response.getName());
+        assertEquals("merchant", response.getId());
     }
 }

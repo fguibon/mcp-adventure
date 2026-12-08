@@ -3,19 +3,17 @@ package fr.fguibon.adventure.application.world;
 import java.util.List;
 import java.util.UUID;
 
+import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import fr.fguibon.adventure.domain.world.ExitDefinition;
 import org.springframework.stereotype.Service;
-
-import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import fr.fguibon.adventure.domain.world.LocationDefinition;
 import fr.fguibon.adventure.domain.world.WorldDefinition;
 
 /* Responsible for static world information. */
 @Service
 public class WorldService {
-    public final NpcDefinition npcDefinition = new NpcDefinition("merchant", "Alfred", "He sells basic potions", "village", "Hello traveler");
+    public final NpcDefinition npcDefinition = new NpcDefinition("merchant", "Alfred", 50, 500, "He sells basic potions", "village");
     public final ExitDefinition exitDefinition = new ExitDefinition("forest", "Path to the Forest");
-    private final WorldDefinition worldDefinition = new WorldDefinition();
 
     private final List<LocationDefinition> locations = List.of(
             new LocationDefinition(
@@ -24,7 +22,7 @@ public class WorldService {
                     "Small village surrounded by mountains.",
                     true,
                     false,
-                    List.of(npcDefinition), List.of(exitDefinition), List.of()),
+                    List.of(npcDefinition.shortDefinition()), List.of(exitDefinition), List.of()),
             new LocationDefinition(
                     "forest",
                     "Wolf Forest",
@@ -44,6 +42,7 @@ public class WorldService {
                     List.of(),
                     List.of())
     );
+    private final WorldDefinition worldDefinition = new WorldDefinition(locations);
 
     private final List<NpcDefinition> npcDefinitions = List.of(npcDefinition);
 
@@ -68,7 +67,7 @@ public class WorldService {
 
     public synchronized NpcDefinition getNpcDefinition(String npcId) {
         return npcDefinitions.stream()
-                .filter(npcDefinition -> npcDefinition.id().equals(npcId))
+                .filter(npcDefinition -> npcDefinition.getId().equals(npcId))
                 .findFirst()
                 .orElseThrow();
     }

@@ -1,17 +1,17 @@
 package fr.fguibon.adventure.domain.exploration;
 
 public abstract class Entity {
-    protected String id;
-    protected String name;
+    protected final String id;
+    protected final String name;
     protected int level;
     protected int health;
     protected int maxHealth;
 
-    public Entity(String id, String name, int level, int health, int maxHealth) {
+    public Entity(String id, String name, int level, int maxHealth) {
         this.id = id;
         this.name = name;
         this.level = level;
-        this.health = health;
+        this.health = maxHealth;
         this.maxHealth = maxHealth;
     }
 
@@ -29,16 +29,8 @@ public abstract class Entity {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
     public String getName() {
         return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public int getLevel() {
