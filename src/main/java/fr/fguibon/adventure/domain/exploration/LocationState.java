@@ -8,13 +8,15 @@ import java.util.List;
  */
 public class LocationState {
     private final String locationId;
+    private boolean accessible;
     private boolean visited;
     private boolean discovered;
     private List<Event> triggeredEvents;
     private List<EnemyDefinition> spawnedEnemies;
 
-    public LocationState(String locationId, boolean visited, boolean discovered) {
+    public LocationState(String locationId, boolean accessible, boolean visited, boolean discovered) {
         this.locationId = locationId;
+        this.accessible = accessible;
         this.visited = visited;
         this.discovered = discovered;
         this.triggeredEvents = List.of();
@@ -23,6 +25,14 @@ public class LocationState {
 
     public String getLocationId() {
         return locationId;
+    }
+
+    public boolean isAccessible() {
+        return accessible;
+    }
+
+    public void setAccessible(boolean accessible) {
+        this.accessible = accessible;
     }
 
     public boolean isVisited() {

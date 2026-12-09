@@ -22,7 +22,7 @@ public class GameSession{
         this.status = SessionStatus.ACTIVE;
         this.character = character;
         this.currentLocationId = currentLocationId;
-        this.locationStates = List.of(new LocationState(currentLocationId, true, true));
+        this.locationStates = List.of(new LocationState(currentLocationId, true, true, true));
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
         this.visitedLocations = 0;

@@ -1,8 +1,7 @@
 package fr.fguibon.adventure.domain.world;
 
-import fr.fguibon.adventure.domain.exploration.EnemyDefinition;
-import fr.fguibon.adventure.domain.npc.NpcDefinition;
-import org.antlr.v4.runtime.misc.Pair;
+import fr.fguibon.adventure.domain.exploration.EnemyShortDefinition;
+import fr.fguibon.adventure.domain.npc.NpcShortDefinition;
 
 import java.util.List;
 
@@ -13,7 +12,7 @@ public record LocationDefinition(
         String description,
         boolean accessible,
         boolean hostile,
-        List<NpcDefinition.NpcShortDefinition> npcs,
+        List<NpcShortDefinition> npcs,
         List<ExitDefinition> exits,
-        List<EnemyDefinition> enemies) {
+        List<EnemyShortDefinition> enemies) {
 }

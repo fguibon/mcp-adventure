@@ -23,10 +23,6 @@ public final class NpcDefinition extends Entity {
         return locationId;
     }
 
-    public NpcShortDefinition shortDefinition() {
-        return new NpcShortDefinition(this.id, this.name);
-    }
-
     @Override
     public boolean equals(Object obj) {
         if (obj == this) return true;
@@ -47,6 +43,4 @@ public final class NpcDefinition extends Entity {
                 "description=" + description + ", " +
                 "locationId=" + locationId + ']';
     }
-
-    public record NpcShortDefinition(String id, String name){}
 }
