@@ -1,12 +1,14 @@
 package fr.fguibon.adventure.domain.world;
 
 import java.util.List;
+import java.util.Optional;
 
-import fr.fguibon.adventure.domain.world.dto.WorldDefinitionDto;
-import fr.fguibon.adventure.domain.world.dto.WorldLocationDefinitionDto;
+import fr.fguibon.adventure.domain.world.dto.WorldDto;
+import fr.fguibon.adventure.domain.world.dto.WorldLocationDto;
+import fr.fguibon.adventure.domain.world.dto.WorldNpcDto;
+import fr.fguibon.adventure.domain.world.dto.WorldReferenceDto;
 import fr.fguibon.adventure.domain.world.exception.LocationUnknownException;
 import fr.fguibon.adventure.domain.world.exception.NpcUnknownException;
-import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import org.springframework.stereotype.Service;
 
 /* Responsible for static world information. */
@@ -19,24 +21,30 @@ public class WorldService {
         this.worldAdapter = worldAdapter;
     }
 
-    public synchronized WorldDefinitionDto getWorldMap() {
-        return WorldDefinitionMapper.toDto(worldAdapter.getMap());
+    public synchronized WorldDto getWorldMap() {
+        return WorldMapper.toWorldDto(worldAdapter.getMap());
     }
 
-    public synchronized WorldLocationDefinitionDto getLocationInformation(String locationId) throws LocationUnknownException {
-        return worldAdapter.getLocation(locationId).map(WorldDefinitionMapper::toDto).orElseThrow(() ->
+    public synchronized WorldLocationDto getLocationInformation(String locationId) throws LocationUnknownException {
+        return worldAdapter.getLocation(locationId).map(WorldMapper::toLocationDto).orElseThrow(() ->
                 new LocationUnknownException(
                         "Unknown location : " + locationId
                 )
         );
     }
 
-    public synchronized List<ExitDefinition> getAvailableLocations(String locationId) {
-        return worldAdapter.getLocation(locationId).get().exits();
+    public synchronized List<WorldReferenceDto> getAvailableLocations(String locationId) throws LocationUnknownException {
+        Optional<LocationDefinition> location = worldAdapter.getLocation(locationId);
+        if(location.isPresent()) {
+            return location.get().exits().stream().map(ex -> WorldMapper.toReferenceDto(ex.id(), ex.name())).toList();
+        } else {
+            throw new LocationUnknownException("Unknown location");
+        }
+
     }
 
-    public synchronized NpcDefinition getNpcDefinition(String npcId) throws NpcUnknownException {
-        return worldAdapter.getNpc(npcId).orElseThrow(() ->
+    public synchronized WorldNpcDto getNpcDefinition(String npcId) throws NpcUnknownException {
+        return worldAdapter.getNpc(npcId).map(WorldMapper::toNpcDto).orElseThrow(() ->
                 new NpcUnknownException(
                         "Unknown npc : " + npcId
                 )

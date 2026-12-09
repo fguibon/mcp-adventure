@@ -1,21 +1,21 @@
 package fr.fguibon.adventure.domain.exploration;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
+import fr.fguibon.adventure.domain.exploration.dto.ExplorationLocationDto;
+import fr.fguibon.adventure.domain.exploration.dto.ExplorationNpcDto;
 import fr.fguibon.adventure.domain.exploration.exceptions.LocationNotAccessibleException;
-import fr.fguibon.adventure.domain.world.ExitDefinition;
-import fr.fguibon.adventure.domain.world.dto.WorldLocationDefinitionDto;
+import fr.fguibon.adventure.domain.world.dto.WorldLocationDto;
+import fr.fguibon.adventure.domain.world.dto.WorldNpcDto;
+import fr.fguibon.adventure.domain.world.dto.WorldReferenceDto;
 import fr.fguibon.adventure.domain.world.exception.LocationUnknownException;
 import fr.fguibon.adventure.domain.game.GameService;
 import fr.fguibon.adventure.domain.world.exception.NpcUnknownException;
 import fr.fguibon.adventure.domain.game.GameSession;
-import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import org.springframework.stereotype.Service;
 
 import fr.fguibon.adventure.domain.world.WorldService;
-import fr.fguibon.adventure.domain.world.LocationDefinition;
 
 /* Responsible for exploration and player actions.
 It also handles hostile-location entry and enemy spawning. */
@@ -32,23 +32,23 @@ public class ExplorationService {
     public synchronized MoveResult movePlayer(UUID sessionId, String destinationId) throws LocationUnknownException, LocationNotAccessibleException {
         MoveResult moveResult = new MoveResult();
         GameSession gameSession = gameService.getGameStatus(sessionId);
-        List<ExitDefinition> exitDefinitions = worldService.getAvailableLocations(gameSession.getCurrentLocationId());
+        List<WorldReferenceDto> exitDefinitions = worldService.getAvailableLocations(gameSession.getCurrentLocationId());
 
-        ExitDefinition exitDefinition = exitDefinitions.stream()
+        WorldReferenceDto exitDefinition = exitDefinitions.stream()
                 .filter(ex -> ex.id().equals(destinationId))
                 .findFirst()
-                .orElseThrow();
+                .orElseThrow(() -> new LocationUnknownException("Unknown location : %s".formatted(destinationId)));
 
         gameService.setLocation(sessionId, exitDefinition.id());
         moveResult.setCurrentLocationId(exitDefinition.id());
         return moveResult;
     }
 
-    public synchronized LocationInformation inspectLocation(UUID sessionId) throws LocationUnknownException {
+    public synchronized ExplorationLocationDto inspectLocation(UUID sessionId) throws LocationUnknownException {
         GameSession gameStatus = gameService.getGameStatus(sessionId);
-        WorldLocationDefinitionDto locationDefinition = worldService.getLocationInformation(gameStatus.getCurrentLocationId());
+        WorldLocationDto locationDefinition = worldService.getLocationInformation(gameStatus.getCurrentLocationId());
         LocationState locationState = gameStatus.getLocationStates().getLast();
-        return new LocationInformation(
+        return new ExplorationLocationDto(
                 locationDefinition.id(),
                 locationDefinition.name(),
                 locationDefinition.description(),
@@ -61,9 +61,9 @@ public class ExplorationService {
         );
     }
 
-    public synchronized NpcDefinition interactWithNpc(UUID sessionId, String npcId) throws NpcUnknownException {
+    public synchronized ExplorationNpcDto interactWithNpc(UUID sessionId, String npcId) {
         /* Handle basic NPC interaction */
-        return worldService.getNpcDefinition(npcId);
+        return new ExplorationNpcDto(npcId, "Merchant");
     }
 
 }

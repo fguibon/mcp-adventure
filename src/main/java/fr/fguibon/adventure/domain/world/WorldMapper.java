@@ -1,19 +1,18 @@
 package fr.fguibon.adventure.domain.world;
 
-import fr.fguibon.adventure.domain.npc.NpcShortDefinition;
+import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import fr.fguibon.adventure.domain.world.dto.*;
-import org.jspecify.annotations.NonNull;
 
-public class WorldDefinitionMapper {
+public class WorldMapper {
 
-    static WorldDefinitionDto toDto(WorldDefinition worldDefinition) {
-        return new WorldDefinitionDto(
-                worldDefinition.locations().stream().map(WorldDefinitionMapper::toDto).toList()
+    static WorldDto toWorldDto(WorldDefinition worldDefinition) {
+        return new WorldDto(
+                worldDefinition.locations().stream().map(WorldMapper::toLocationDto).toList()
         );
     }
 
-    static WorldLocationDefinitionDto toDto(LocationDefinition locationDefinition) {
-        return new WorldLocationDefinitionDto(
+    static WorldLocationDto toLocationDto(LocationDefinition locationDefinition) {
+        return new WorldLocationDto(
                 locationDefinition.id(),
                 locationDefinition.name(),
                 locationDefinition.description(),
@@ -22,6 +21,10 @@ public class WorldDefinitionMapper {
                 locationDefinition.exits().stream().map(ex -> toReferenceDto(ex.id(), ex.name())).toList(),
                 locationDefinition.enemies().stream().map(ex -> toReferenceDto(ex.id(), ex.name())).toList()
         );
+    }
+
+    static WorldNpcDto toNpcDto(NpcDefinition npcDefinition) {
+        return new WorldNpcDto(npcDefinition.getId(), npcDefinition.getName(), npcDefinition.description(), npcDefinition.locationId());
     }
 
     static WorldReferenceDto toReferenceDto(String id, String name) {

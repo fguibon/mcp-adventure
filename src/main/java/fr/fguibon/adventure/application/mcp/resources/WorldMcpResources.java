@@ -1,11 +1,11 @@
 package fr.fguibon.adventure.application.mcp.resources;
 
-import fr.fguibon.adventure.domain.world.dto.WorldLocationDefinitionDto;
+import fr.fguibon.adventure.domain.world.dto.WorldLocationDto;
+import fr.fguibon.adventure.domain.world.dto.WorldNpcDto;
 import fr.fguibon.adventure.domain.world.exception.LocationUnknownException;
 import fr.fguibon.adventure.domain.world.exception.NpcUnknownException;
-import fr.fguibon.adventure.domain.world.dto.WorldDefinitionDto;
+import fr.fguibon.adventure.domain.world.dto.WorldDto;
 import fr.fguibon.adventure.domain.world.WorldService;
-import fr.fguibon.adventure.domain.npc.NpcDefinition;
 import io.modelcontextprotocol.spec.McpSchema;
 import org.springframework.ai.mcp.annotation.McpResource;
 import org.springframework.stereotype.Component;
@@ -26,11 +26,11 @@ public class WorldMcpResources {
             title = "Map of the world",
             description = "Exposes the static world map as JSON, including location IDs, names and directional connections")
     public McpSchema.ReadResourceResult getWorldMap() {
-        WorldDefinitionDto worldDefinitionDto = worldService.getWorldMap();
+        WorldDto worldDto = worldService.getWorldMap();
         return McpSchema.ReadResourceResult.builder(List.of(
                 McpSchema.TextResourceContents.builder(
                         "world://map",
-                        worldDefinitionDto.toString()).mimeType("application/json").build()
+                        worldDto.toString()).mimeType("application/json").build()
         )).build();
     }
 
@@ -40,11 +40,11 @@ public class WorldMcpResources {
             title = "Information specific to the location",
             description = "Exposes the static information about a specific location, its description, npcs and potential enemies")
     public McpSchema.ReadResourceResult getLocationDetails(String locationId) throws LocationUnknownException {
-        WorldLocationDefinitionDto worldLocationDefinitionDto = worldService.getLocationInformation(locationId);
+        WorldLocationDto worldLocationDto = worldService.getLocationInformation(locationId);
         return McpSchema.ReadResourceResult.builder(List.of(
                 McpSchema.TextResourceContents.builder(
                         "world://locations/%s".formatted(locationId),
-                        worldLocationDefinitionDto.toString()).mimeType("application/json").build()
+                        worldLocationDto.toString()).mimeType("application/json").build()
         )).build();
     }
 
@@ -54,11 +54,11 @@ public class WorldMcpResources {
             title = "Information specific to the NPC",
             description = "Exposes the static information about a specific NPC, its id, name and description")
     public McpSchema.ReadResourceResult getNpcDetails(String npcId) throws NpcUnknownException {
-        NpcDefinition npcDefinition = worldService.getNpcDefinition(npcId);
+        WorldNpcDto worldNpcDto = worldService.getNpcDefinition(npcId);
         return McpSchema.ReadResourceResult.builder(List.of(
                 McpSchema.TextResourceContents.builder(
                         "world://npcs/%s".formatted(npcId),
-                        npcDefinition.toString()).mimeType("application/json").build()
+                        worldNpcDto.toString()).mimeType("application/json").build()
         )).build();
     }
 }
