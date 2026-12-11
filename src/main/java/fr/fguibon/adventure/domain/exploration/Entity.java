@@ -1,61 +1,59 @@
 package fr.fguibon.adventure.domain.exploration;
 
 public abstract class Entity {
-    protected final String id;
-    protected final String name;
-    protected int level;
-    protected int health;
-    protected int maxHealth;
+  protected final String id;
+  protected final String name;
+  protected int level;
+  protected int health;
+  protected int maxHealth;
 
-    public Entity(String id, String name, int level, int maxHealth) {
-        this.id = id;
-        this.name = name;
-        this.level = level;
-        this.health = maxHealth;
-        this.maxHealth = maxHealth;
-    }
+  public Entity(String id, String name, int level, int maxHealth) {
+    this.id = id;
+    this.name = name;
+    this.level = level;
+    this.health = maxHealth;
+    this.maxHealth = maxHealth;
+  }
 
-    public void takeDamage(int amount) {
-        int damageTaken = 1;
-        health -= damageTaken;
-        System.out.println(name + " took " + damageTaken + " damage !");
-    }
+  public void takeDamage(int amount) {
+    int damageTaken = 1;
+    health -= damageTaken;
+    System.out.println(name + " took " + damageTaken + " damage !");
+  }
 
-    public boolean isAlive() {
-        return health > 0;
-    }
+  public boolean isAlive() {
+    return health > 0;
+  }
 
-    public String getId() {
-        return id;
-    }
+  public String getId() {
+    return id;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public int getLevel() {
-        return level;
-    }
+  public int getLevel() {
+    return level;
+  }
 
-    public void setLevel(int level) {
-        this.level = level;
-    }
+  public void setLevel(int level) {
+    this.level = level;
+  }
 
-    public int getHealth() {
-        return health;
-    }
+  public int getHealth() {
+    return health;
+  }
 
-    public void setHealth(int health) {
-        this.health = health;
-    }
+  public void setHealth(int health) {
+    this.health = health;
+  }
 
-    public int getMaxHealth() {
-        return maxHealth;
-    }
+  public int getMaxHealth() {
+    return maxHealth;
+  }
 
-    public void setMaxHealth(int maxHealth) {
-        this.maxHealth = maxHealth;
-    }
-
-    
+  public void setMaxHealth(int maxHealth) {
+    this.maxHealth = maxHealth;
+  }
 }
